@@ -29,5 +29,5 @@ def test_three_players():
     game = Game.random((2, 3, 4), np.random.default_rng(0))
     profile = [np.full(n, 1 / n) for n in game.shape]
     assert np.isclose(game.expected(1, profile)[2], game.payoffs[1][:, 2, :].mean())
-    with pytest.raises(NotImplementedError):
-        PNS(game).solve()
+    p = PNS(game).solve()
+    assert game.is_nash(p)
